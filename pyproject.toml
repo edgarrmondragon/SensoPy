@@ -261,7 +261,7 @@ commands = [
     "run",
     "-m",
     "pytest",
-    { replace = "posargs", default = [ "--quiet" ], extend = true, substitute = true }
+    { replace = "posargs", default = [ "--quiet" ], extend = true, substitute = true },
   ],
 ]
 [tool.tox.gh.python]
