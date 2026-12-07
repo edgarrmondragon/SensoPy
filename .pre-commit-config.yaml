@@ -19,14 +19,14 @@ repos:
     exclude: ^docs/assets/.*\.svg$
 
 - repo: https://github.com/python-jsonschema/check-jsonschema
-  rev: 0.39.0
+  rev: 0.40.0
   hooks:
   - id: check-dependabot
   - id: check-github-workflows
   - id: check-readthedocs
 
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.17.5
+  rev: v0.17.6
   hooks:
   - id: ruff-check
     args: [--fix, --exit-non-zero-on-fix, --show-fixes]
@@ -38,7 +38,7 @@ repos:
   - id: validate_manifest
 
 - repo: https://github.com/tox-dev/pyproject-fmt
-  rev: v2.30.6
+  rev: v2.31.4
   hooks:
   - id: pyproject-fmt
 
@@ -50,17 +50,17 @@ repos:
     - mdformat-mkdocs
 
 - repo: https://github.com/crate-ci/typos
-  rev: v1.52.2
+  rev: v1.53.0
   hooks:
   - id: typos
 
 - repo: https://github.com/zizmorcore/zizmor-pre-commit
-  rev: v1.32.0
+  rev: v1.33.1
   hooks:
     - id: zizmor
 
 - repo: https://github.com/astral-sh/uv-pre-commit
-  rev: 0.13.8
+  rev: 0.13.13
   hooks:
     - id: pip-compile
       name: pip-compile pylock.docs.toml
