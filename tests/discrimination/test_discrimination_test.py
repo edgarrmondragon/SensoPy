@@ -140,7 +140,7 @@ def test_simulate_invalid() -> None:
     """Invalid arguments raise ValueError."""
     test = DiscriminationTest(TRIANGLE)
     with pytest.raises(ValueError, match="kind must be"):
-        test.simulate(1.0, 10, kind="nope")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+        test.simulate(1.0, 10, kind="nope")  # mypy: ignore[arg-type]  # ty: ignore[invalid-argument-type]  # pyrefly: ignore[bad-argument-type]
     with pytest.raises(ValueError, match="size must be"):
         test.simulate(1.0, 10, size=0)
 

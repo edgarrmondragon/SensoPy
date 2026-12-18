@@ -153,11 +153,11 @@ class TriangleMethod(DiscriminationMethod):
         def _fi(z: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]:
             x1 = -z * np.sqrt(3) + np.sqrt(2 / 3) * d
             x2 = -z * np.sqrt(3) - np.sqrt(2 / 3) * d
-            return 2 * (f2(x1) + f2(x2)) * f1(z)  # type: ignore[no-any-return]
+            return 2 * (f2(x1) + f2(x2)) * f1(z)  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-implicit]
 
         x = np.linspace(0, 200, 10000)
         y = _fi(x)
-        return trapezoid(y, x)  # type: ignore[no-any-return]
+        return trapezoid(y, x)  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-explicit]
 
     @property
     def guessing(self) -> float:
@@ -190,7 +190,7 @@ class TwoAFCMethod(DiscriminationMethod):
         Returns:
             Probability of a correct response P_c.
         """
-        return norm.cdf(d / np.sqrt(2))  # type: ignore[no-any-return]
+        return norm.cdf(d / np.sqrt(2))  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-implicit]
 
     @property
     def guessing(self) -> float:
@@ -228,7 +228,7 @@ class ThreeAFCMethod(DiscriminationMethod):
 
         x = np.linspace(-100, 100, 10000)
         y = _fi(x)
-        return trapezoid(y, x)  # type: ignore[no-any-return]
+        return trapezoid(y, x)  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-explicit]
 
     @property
     def guessing(self) -> float:
@@ -266,7 +266,7 @@ class FourAFCMethod(DiscriminationMethod):
 
         x = np.linspace(-100, 100, 10000)
         y = _fi(x)
-        return trapezoid(y, x)  # type: ignore[no-any-return]
+        return trapezoid(y, x)  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-explicit]
 
     @property
     def guessing(self) -> float:
@@ -311,7 +311,7 @@ class MultipleAFCMethod(DiscriminationMethod):
 
         x = np.linspace(-100, 100, 10000)
         y = _fi(x)
-        return trapezoid(y, x)  # type: ignore[no-any-return]
+        return trapezoid(y, x)  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-explicit]
 
     @property
     def guessing(self) -> float:
@@ -353,7 +353,7 @@ class SpecifiedTetradMethod(DiscriminationMethod):
         y = _fi(x)
         i = trapezoid(y, x)
 
-        return 1 - i  # type: ignore[no-any-return]
+        return 1 - i  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-explicit]
 
     @property
     def guessing(self) -> float:
@@ -395,7 +395,7 @@ class UnspecifiedTetrad(DiscriminationMethod):
         y = _fi(x)
         i = trapezoid(y, x)
 
-        return 1 - i  # type: ignore[no-any-return]
+        return 1 - i  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-explicit]
 
     @property
     def guessing(self) -> float:
@@ -462,7 +462,7 @@ class DuoTrioMethod(DiscriminationMethod):
         """
         x1 = d / np.sqrt(2)
         x2 = d / np.sqrt(6)
-        return 1 - norm.cdf(x1) - norm.cdf(x2) + 2 * norm.cdf(x1) * norm.cdf(x2)  # type: ignore[no-any-return]
+        return 1 - norm.cdf(x1) - norm.cdf(x2) + 2 * norm.cdf(x1) * norm.cdf(x2)  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-implicit]
 
     @property
     def guessing(self) -> float:

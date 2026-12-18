@@ -22,18 +22,18 @@ def test_abstract_psychometric_function() -> None:
             return 1 / 2
 
     with pytest.raises(TypeError, match="abstract method"):
-        _CustomGuessing()  # type: ignore[abstract]  # ty: ignore[abstract-class-instantiation]
+        _CustomGuessing()  # mypy: ignore[abstract]  # ty: ignore[abstract-class-instantiation]  # pyrefly: ignore[bad-instantiation]
 
 
 def test_abstract_guessing() -> None:
     """Test abstract guessing property."""
 
     class _CustomPsychometric(DiscriminationMethod):
-        def psychometric_function(self, d: float) -> float:  # ruff: ignore[unused-method-argument]
+        def psychometric_function(self, d: float) -> float:  # ruff: ignore[unused-method-parameter]
             return 0.5
 
     with pytest.raises(TypeError, match="abstract method"):
-        _CustomPsychometric()  # type: ignore[abstract]  # ty: ignore[abstract-class-instantiation]
+        _CustomPsychometric()  # mypy: ignore[abstract]  # ty: ignore[abstract-class-instantiation]  # pyrefly: ignore[bad-instantiation]
 
 
 def test_discriminator() -> None:

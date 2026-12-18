@@ -67,7 +67,7 @@ tests = [
   "pytest-github-actions-annotate-failures>=0.4",
 ]
 typing = [
-  "mypy>=1.20",
+  "mypy>=2.5",
   "pyrefly>=1.4.1",
   "scipy-stubs>=1",
   "ty>=0.0.27",

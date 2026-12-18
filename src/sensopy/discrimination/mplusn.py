@@ -48,17 +48,17 @@ def mplusn_mc(
     k = m - n
 
     def _func1(a: npt.NDArray[np.float64], b: npt.NDArray[np.float64]) -> float:
-        return np.mean(a[-1] < b[0])  # type: ignore[no-any-return]
+        return np.mean(a[-1] < b[0])  # mypy: ignore[no-any-return]
 
     def _func2(a: npt.NDArray[np.float64], b: npt.NDArray[np.float64]) -> float:
         cond1 = a[-1] < b[0]
         cond2 = a[0] > b[-1]
-        return np.mean(cond1 | cond2)  # type: ignore[no-any-return]
+        return np.mean(cond1 | cond2)  # mypy: ignore[no-any-return]
 
     def _func3(a: npt.NDArray[np.float64], b: npt.NDArray[np.float64]) -> float:
         cond1 = ((b[k] - b[k - 1]) < (b[0] - a[n - 1])) & (a[-1] < b[0])
         cond2 = ((b[n] - b[n - 1]) < (a[0] - b[m - 1])) & (a[0] > b[-1])
-        return np.mean(cond1 | cond2)  # type: ignore[no-any-return]
+        return np.mean(cond1 | cond2)  # mypy: ignore[no-any-return]
 
     # Specified test
     if specified:
@@ -86,4 +86,4 @@ def mplusn_mc(
 
         prop.append(pc)
 
-    return interpolate.interp1d(delta, prop)  # type: ignore[return-value] # ty: ignore[invalid-explicit-return]
+    return interpolate.interp1d(delta, prop)  # mypy: ignore[return-value] # ty: ignore[invalid-explicit-return]  # pyrefly: ignore[bad-return]

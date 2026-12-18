@@ -273,7 +273,7 @@ class DiscriminationTest:
             ValueError: If ``kind`` is not recognized or ``size`` is not positive.
         """
         if kind not in ("difference", "equivalence"):
-            msg = "kind must be 'difference' or 'equivalence'"
+            msg = "kind must be 'difference' or 'equivalence'"  # mypy: ignore[unreachable]
             raise ValueError(msg)
         if size < 1:
             msg = "size must be a positive integer"
