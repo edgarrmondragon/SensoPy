@@ -26,7 +26,7 @@ repos:
   - id: check-readthedocs
 
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.17.6
+  rev: v0.17.8
   hooks:
   - id: ruff-check
     args: [--fix, --exit-non-zero-on-fix, --show-fixes]
@@ -38,7 +38,7 @@ repos:
   - id: validate_manifest
 
 - repo: https://github.com/tox-dev/pyproject-fmt
-  rev: v2.31.4
+  rev: v2.31.6
   hooks:
   - id: pyproject-fmt
 
@@ -60,7 +60,7 @@ repos:
     - id: zizmor
 
 - repo: https://github.com/astral-sh/uv-pre-commit
-  rev: 0.13.13
+  rev: 0.14.0
   hooks:
     - id: pip-compile
       name: pip-compile pylock.docs.toml
@@ -74,7 +74,7 @@ repos:
         - "--output-file=pylock.docs.toml"
 
 - repo: https://github.com/adamtheturtle/doccmd-pre-commit
-  rev: v2026.9.16.1
+  rev: v2026.12.10
   hooks:
   - id: doccmd
     name: Ruff check fix docs
@@ -89,4 +89,4 @@ repos:
     - ruff check --fix
     - docs/
     additional_dependencies:
-    - ruff==0.17.4
+    - ruff==0.17.8

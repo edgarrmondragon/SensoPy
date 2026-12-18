@@ -80,6 +80,7 @@ source = "vcs"
 fallback-version = "0.1.0.dev0"
 
 [tool.ruff]
+required-version = ">=0.17.8"
 line-length = 120
 preview = true
 [tool.ruff.lint]
@@ -127,7 +128,7 @@ per-file-ignores."scripts/*" = [
 ]
 per-file-ignores."tests/*" = [
   "assert",
-  "missing-return-type-undocumented-public-function",
+  "missing-return-annotation-for-public-function",
 ]
 unfixable = [
   "ERA",
