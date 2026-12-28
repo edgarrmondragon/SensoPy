@@ -153,7 +153,7 @@ class TriangleMethod(DiscriminationMethod):
         def _fi(z: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]:
             x1 = -z * np.sqrt(3) + np.sqrt(2 / 3) * d
             x2 = -z * np.sqrt(3) - np.sqrt(2 / 3) * d
-            return 2 * (f2(x1) + f2(x2)) * f1(z)  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-implicit]
+            return 2 * (f2(x1) + f2(x2)) * f1(z)  # pyrefly: ignore[no-any-return-implicit]
 
         x = np.linspace(0, 200, 10000)
         y = _fi(x)
@@ -190,7 +190,7 @@ class TwoAFCMethod(DiscriminationMethod):
         Returns:
             Probability of a correct response P_c.
         """
-        return norm.cdf(d / np.sqrt(2))  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-implicit]
+        return norm.cdf(d / np.sqrt(2))  # pyrefly: ignore[no-any-return-implicit]
 
     @property
     def guessing(self) -> float:
@@ -462,7 +462,7 @@ class DuoTrioMethod(DiscriminationMethod):
         """
         x1 = d / np.sqrt(2)
         x2 = d / np.sqrt(6)
-        return 1 - norm.cdf(x1) - norm.cdf(x2) + 2 * norm.cdf(x1) * norm.cdf(x2)  # mypy: ignore[no-any-return]  # pyrefly: ignore[no-any-return-implicit]
+        return 1 - norm.cdf(x1) - norm.cdf(x2) + 2 * norm.cdf(x1) * norm.cdf(x2)  # pyrefly: ignore[no-any-return-implicit]
 
     @property
     def guessing(self) -> float:
